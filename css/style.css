@@ -554,6 +554,66 @@ h2 {
 
 
 /* ------------------------------
+   SOCIAL LINKS
+------------------------------ */
+
+.socials {
+    margin-top: 64px;
+}
+
+.socials-label {
+    margin: 0 0 16px;
+
+    color: var(--on-dark-accent);
+
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    font-weight: 500;
+}
+
+.socials ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.socials a {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(244, 244, 248, 0.35);
+
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.socials svg {
+    width: 20px;
+    height: 20px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.socials a:hover,
+.socials a:focus-visible {
+    background: #fff;
+    border-color: #fff;
+    color: var(--navy);
+}
+
+/* ------------------------------
    FOOTER
 ------------------------------ */
 
