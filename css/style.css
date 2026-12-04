@@ -7,15 +7,26 @@
 ------------------------------ */
 
 :root {
-    --bg: #101010;
-    --panel: #171717;
+    /* Brand colors, taken from the logo gradient */
+    --navy: #1b1464;
+    --navy-deep: #120d45;
+    --gray: #666666;
 
-    --text: #f1f0ed;
-    --muted: #a6a39e;
+    /* Page colors */
+    --bg: #f7f7f9;
+    --panel: #ffffff;
+    --placeholder: #e6e6ee;
 
-    --accent: #b6a184;
+    --text: #15132f;
+    --muted: #5f5f6e;
 
-    --line: rgba(241, 240, 237, 0.16);
+    --accent: var(--navy);
+    --on-dark: #f4f4f8;
+    --on-dark-accent: #b9b5e6;
+
+    --line: rgba(27, 20, 100, 0.14);
+
+    --header-h: 88px;
 
     --page: min(1180px, calc(100% - 64px));
 }
@@ -27,6 +38,7 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
 }
 
 body {
@@ -55,48 +67,37 @@ img {
 ------------------------------ */
 
 .site-header {
-    height: 88px;
+    height: var(--header-h);
     padding: 0 5vw;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    position: absolute;
+    position: sticky;
     z-index: 10;
-    inset: 0 0 auto;
+    top: 0;
 
-    border-bottom: 1px solid rgba(255,255,255,0.13);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    border-bottom: 1px solid var(--line);
 }
 
 .brand {
-    width: 150px;
-    height: 58px;
+    height: 64px;
 
     display: flex;
     align-items: center;
 }
 
-.brand {
+.brand img {
     width: auto;
-}
+    height: 100%;
 
-.brand-text {
-    display: flex;
-    flex-direction: column;
-
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: 0.26em;
-    line-height: 1.2;
-}
-
-.brand-text small {
-    color: var(--accent);
-
-    font-size: 9px;
-    letter-spacing: 0.5em;
-    font-weight: 400;
+    object-fit: contain;
+    object-position: left center;
 }
 
 .main-nav {
@@ -119,8 +120,16 @@ img {
 }
 
 .nav-contact {
-    border: 1px solid rgba(255,255,255,0.45);
+    border: 1px solid var(--navy);
+    color: var(--navy);
     padding: 12px 17px;
+
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a.nav-contact:hover {
+    background: var(--navy);
+    color: #fff;
 }
 
 .menu-toggle {
@@ -133,10 +142,11 @@ img {
 ------------------------------ */
 
 .hero {
-    min-height: 760px;
-    height: min(900px, 100vh);
+    min-height: 640px;
+    height: min(820px, calc(100vh - var(--header-h)));
 
     position: relative;
+    color: #fff;
 
     display: flex;
     align-items: center;
@@ -149,7 +159,7 @@ img {
     inset: 0;
 
     background:
-        #282828
+        var(--navy-deep)
         url("../images/hero/real-estate-hero.jpg")
         center 48% / cover no-repeat;
 }
@@ -161,13 +171,13 @@ img {
     background:
         linear-gradient(
             90deg,
-            rgba(0,0,0,0.78) 0%,
-            rgba(0,0,0,0.42) 48%,
-            rgba(0,0,0,0.08) 100%
+            rgba(12,9,48,0.80) 0%,
+            rgba(12,9,48,0.45) 48%,
+            rgba(12,9,48,0.08) 100%
         ),
         linear-gradient(
             0deg,
-            rgba(0,0,0,0.35),
+            rgba(12,9,48,0.35),
             transparent 45%
         );
 }
@@ -179,7 +189,7 @@ img {
     width: var(--page);
     max-width: 1180px;
 
-    margin: 80px auto 0;
+    margin: 0 auto;
 }
 
 .eyebrow,
@@ -189,6 +199,18 @@ img {
     font-size: 10px;
     letter-spacing: 0.22em;
     font-weight: 500;
+}
+
+.hero .eyebrow {
+    color: var(--on-dark-accent);
+}
+
+.hero .text-link {
+    border-color: rgba(255,255,255,0.7);
+}
+
+.hero .text-link:hover {
+    color: var(--on-dark-accent);
 }
 
 .hero h1 {
@@ -311,7 +333,7 @@ h2 {
 
     margin-top: 65px;
 
-    background: #292929;
+    background: var(--placeholder);
     overflow: hidden;
 }
 
@@ -356,7 +378,7 @@ h2 {
     height: clamp(230px, 30vw, 390px);
 
     overflow: hidden;
-    background: #242424;
+    background: var(--placeholder);
 }
 
 .service-photo img,
@@ -427,7 +449,7 @@ h2 {
     position: relative;
     overflow: hidden;
 
-    background: #252525;
+    background: var(--placeholder);
 }
 
 .work-tall {
@@ -443,7 +465,8 @@ h2 {
     font-size: 9px;
     letter-spacing: 0.16em;
 
-    text-shadow: 0 1px 8px #000;
+    color: #fff;
+    text-shadow: 0 1px 8px rgba(12,9,48,0.7);
 }
 
 .portfolio-link {
@@ -483,7 +506,9 @@ h2 {
 ------------------------------ */
 
 .contact {
-    background: #1a1a1a;
+    background:
+        linear-gradient(110deg, var(--navy-deep) 0%, var(--navy) 55%, #3b3a78 100%);
+    color: var(--on-dark);
 
     padding: 105px 0 115px;
 }
@@ -493,8 +518,12 @@ h2 {
     margin-top: 30px;
 }
 
+.contact .section-kicker {
+    color: var(--on-dark-accent);
+}
+
 .contact-inner > p {
-    color: var(--muted);
+    color: rgba(244,244,248,0.78);
 
     max-width: 420px;
 
@@ -513,8 +542,10 @@ h2 {
     margin-top: 25px;
     padding: 17px 20px;
 
-    background: var(--accent);
-    color: #111;
+    background: #fff;
+    color: var(--navy);
+
+    transition: background 0.2s ease, color 0.2s ease;
 
     font-size: 11px;
     letter-spacing: 0.12em;
@@ -537,15 +568,20 @@ h2 {
 
     gap: 20px;
 
-    color: var(--muted);
+    background: var(--navy-deep);
+    color: rgba(244,244,248,0.65);
 
     font-size: 10px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
 }
 
+.contact-button:hover {
+    background: var(--on-dark-accent);
+}
+
 .footer-brand {
-    color: var(--text);
+    color: var(--on-dark);
     letter-spacing: 0.2em;
 }
 
@@ -558,6 +594,7 @@ h2 {
 
     :root {
         --page: calc(100% - 40px);
+        --header-h: 72px;
     }
 
     .site-header {
@@ -566,7 +603,6 @@ h2 {
     }
 
     .brand {
-        width: 125px;
         height: 48px;
     }
 
@@ -585,7 +621,7 @@ h2 {
     .menu-toggle span {
         width: 25px;
         height: 1px;
-        background: white;
+        background: var(--navy);
     }
 
     .main-nav {
@@ -597,7 +633,8 @@ h2 {
         left: 0;
         right: 0;
 
-        background: #111;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
 
         padding: 25px 22px 30px;
 
@@ -615,12 +652,8 @@ h2 {
     }
 
     .hero {
-        min-height: 680px;
-        height: 88svh;
-    }
-
-    .hero-content {
-        margin-top: 70px;
+        min-height: 600px;
+        height: calc(88svh - var(--header-h));
     }
 
     .hero h1 {

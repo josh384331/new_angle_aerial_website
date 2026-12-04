@@ -1,6 +1,6 @@
 # New Angle Aerial
 
-Source for https://josh384331.github.io — a static portfolio site for New Angle Aerial.
+Source for https://newangleaerial.com — a static portfolio site for New Angle Aerial.
 
 ## Structure
 - `index.html` – the single page
@@ -11,3 +11,7 @@ Source for https://josh384331.github.io — a static portfolio site for New Angl
 
 ## Swapping a photo
 Export a ~1400–2000px wide JPEG (under ~700 KB) and save it over the matching filename.
+
+## Hosting
+Served by GitHub Pages from the `main` branch. The `CNAME` file holds the custom domain (`newangleaerial.com`) — don't delete it.
+DNS lives at Namecheap: four A records for `@` pointing at GitHub Pages, and a `www` CNAME pointing at `josh384331.github.io`.
