@@ -554,6 +554,144 @@ h2 {
 
 
 /* ------------------------------
+   REAL ESTATE PAGE
+------------------------------ */
+
+.intro-links,
+.page-hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 38px;
+}
+
+.page-hero {
+    padding-top: 110px;
+    padding-bottom: 90px;
+}
+
+.page-hero h1 {
+    font-size: clamp(48px, 8vw, 108px);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 300;
+
+    margin: 28px 0 36px;
+}
+
+.page-hero .lead {
+    max-width: 640px;
+    margin: 0;
+}
+
+.compare,
+.aerials,
+.numbers,
+.trust {
+    padding-top: 100px;
+    padding-bottom: 100px;
+
+    border-top: 1px solid var(--line);
+}
+
+.embed-frame {
+    position: relative;
+
+    aspect-ratio: 16 / 10;
+    margin: 56px 0 8px;
+
+    background: var(--navy-deep);
+    overflow: hidden;
+}
+
+.embed-frame iframe {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    border: 0;
+}
+
+.benefit-grid,
+.stat-grid,
+.trust-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 8%;
+
+    margin-top: 56px;
+}
+
+.trust-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 5%;
+}
+
+.benefit {
+    border-top: 1px solid var(--line);
+    padding: 28px 0 40px;
+}
+
+.benefit h3 {
+    margin: 0 0 12px;
+
+    font-size: 20px;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+}
+
+.benefit p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.stat {
+    border-top: 1px solid var(--line);
+    padding: 32px 0 20px;
+}
+
+.stat-number {
+    color: var(--navy);
+
+    font-size: clamp(38px, 5.2vw, 68px);
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+
+    margin-bottom: 18px;
+}
+
+.stat p {
+    margin: 0;
+    max-width: 420px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.stat-note {
+    max-width: 760px;
+    margin: 28px 0 0;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.stat-note a {
+    border-bottom: 1px solid var(--accent);
+    color: var(--navy);
+}
+
+/* ------------------------------
    SOCIAL LINKS
 ------------------------------ */
 
@@ -801,4 +939,37 @@ h2 {
         font-size: 9px;
     }
 
+}
+
+
+@media (max-width: 760px) {
+
+    .page-hero {
+        padding-top: 70px;
+        padding-bottom: 60px;
+    }
+
+    .compare,
+    .aerials,
+    .numbers,
+    .trust {
+        padding-top: 70px;
+        padding-bottom: 70px;
+    }
+
+    .embed-frame {
+        aspect-ratio: 4 / 3;
+        margin-top: 36px;
+    }
+
+    .benefit-grid,
+    .stat-grid,
+    .trust-grid {
+        grid-template-columns: 1fr;
+        margin-top: 36px;
+    }
+
+    .stat {
+        padding-bottom: 28px;
+    }
 }
